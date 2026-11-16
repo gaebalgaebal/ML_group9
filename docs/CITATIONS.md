@@ -57,7 +57,3 @@ Bibliographic details were checked against arXiv / publisher pages on 2026-11-06
 numpy 1.26.4, pandas 2.2.3, scipy 1.13.1, scikit-learn 1.5.2, pyarrow 17.0.0, PyYAML 6.0.2,
 joblib 1.4.2, matplotlib 3.9.2, pytest 8.3.3 (`pyproject.toml`). Their use is described in
 `docs/LIBRARIES.md`.
-
-## 5. AI-tool usage disclosure
-
-TBD.
