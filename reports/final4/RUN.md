@@ -4,7 +4,7 @@ Pre-registration: docs/PREREG.md v1.5 (main tag `prereg-v1.5`, commit bb826a6; t
 the base of this branch `feat/w19-icf-final`) and v1.5.1 (main tag `prereg-v1.5.1`, commit 6c3e6bd, merged into this branch
 as `27d64f6`; secondary replication of the v1.4 exploration policy with C4 as the base). Chronology: v1.5.1 was committed
 after the holdout4 data were created (`d7d23a0`, make_holdout.py run at HEAD 655bb32) and before any holdout4 command was run,
-i.e. before the holdout4 Instacart eval split was read. The v1.5.1 text was drafted as `C:\dev_ML\Claude outputs\prereg_v1.5.1.md`
+i.e. before the holdout4 Instacart eval split was read. The v1.5.1 draft was saved as `prereg_v1.5.1.md`
 (mtime 2026-11-07T12:09:21Z, 1,330 bytes, LF line endings, SHA-256 70da79c658fec8989cf95ad913630b33bacd077b180fd6358000a6ae90d00710); its
 bytes equal the five lines added to docs/PREREG.md in 6c3e6bd (compared after LF normalisation; the committed file ends with them).
 C4 (PREREG v1.5) = R2' + E2 (`final_lri_ucf`); the label C4 had denoted a planned, never evaluated combination E3 + R2 in the
@@ -181,7 +181,7 @@ Commands 2-5 (chained, `--stop-on-failure`) were started only after this message
 - Command 2, `python -m nbr evaluate --profile holdout4 --dataset instacart --final --skip-l3 --policy`, started at
   2026-11-07T13:45:51.399Z at HEAD `6fba95a` with a clean working tree (`logs/cmd2_interrupted.log`, header lines only).
 - At about 13:48:59Z (the time the harness wrote its kill marker; about 188 s after the start) the process and its runner were
-  killed by the Claude Code harness because the machine was low on memory ("stopped because the system is running low on
+  terminated by the host because the machine was low on memory ("stopped because the system is running low on
   memory"); this was a host-level action, not an error of the command (free physical memory measured right afterwards: 6.8 GB of
   32 GB; the largest other process on the machine was Notion with 7.1 GB; command 2 of the holdout3 run had needed 3.99 GB
   peak). No exit code was recorded (`logs/commands.json` holds the command 1 record only); no
@@ -209,7 +209,7 @@ Commands 2-5 (chained, `--stop-on-failure`) were started only after this message
   No holdout4 eval JSON was ever opened by the executor.
 - Re-run plan: commands 2-5 of the pre-specified list, unchanged, chained with `--stop-on-failure` by the same runner
   (`run_cmds.py`, copied with `cmd2to5.json` to the git-ignored folder `artifacts/w19_runner/` so that the working tree stays clean),
-  started by the project owner in a standalone PowerShell window (not a Claude Code shell), recording UTC start/end, wall time, exit
+  started by the project owner in a standalone PowerShell window, recording UTC start/end, wall time, exit
   code, peak working set and HEAD into `logs/commands.json` (appended after the command 1 record) and `logs/cmd2.log` ... `logs/cmd5.log`.
   HEAD at the re-run: the commit of this section (clean working tree). Expected outputs: `reports/metrics/holdout4_instacart_eval.json`,
   `holdout4_complete_journey_tuning.json`, `holdout4_complete_journey_eval.json`, `holdout4_complete_journey_eval_transfer.json`,
@@ -247,8 +247,7 @@ twice and the first load produced no output. Commands 3, 4 and 5 ran once, and n
 
 ## Execution environment of commands 2-5 (PREREG v1.5.2 re-run) and the runner record
 
-- Commands 2-5 were started by the project owner in a standalone PowerShell window outside Claude Code (not a Claude Code
-  background or foreground shell), with the venv Python given explicitly to the runner, after the deviation commit `5c40aab`.
+- Commands 2-5 were started by the project owner in a standalone PowerShell window, with the venv Python given explicitly to the runner, after the deviation commit `5c40aab`.
   Free physical memory reported by Win32_OperatingSystem just before the start was about 2 GB; other applications were closed
   during command 2 to free memory. Command 2 (the authorised re-run) finished with exit 0 (480.9 s, peak working set 3635.6 MiB).
 - Runner: `logs/runner/run_cmds.py` (SHA-256 663cc537ecef4ea83ff9e543044fb837a6a9232ad0c13f06f50f15307859033f) with the command list

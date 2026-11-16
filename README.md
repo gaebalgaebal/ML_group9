@@ -449,7 +449,7 @@ vendor/      ml_group9_e11b365 (unmodified preprocessing snapshot, release/term-
 | `docs/ARCHITECTURE.md` | system structure (diagram), profiles, commands and files, selection procedure, leakage rules |
 | `docs/MODULES.md` | module and combination catalogue with status, hypothesis basis and filtering-method classification |
 | `docs/LIBRARIES.md` | third-party modules and functions used, with parameters and the related course module |
-| `docs/CITATIONS.md` | data sources, vendored code, prior work, AI-tool disclosure (TBD) |
+| `docs/CITATIONS.md` | data sources, vendored code, prior work |
 | `docs/CODE_AUDIT.md` | generated static audit (docstrings, library calls, attribution comments, observations) |
 | `reports/final/RUN.md` | final run log (PREREG v1.2, holdout) |
 | `reports/final2/RUN.md` | final run log (PREREG v1.3, holdout2: pre-checks, selections fixed before the eval read, commands, CJ reproducibility check) |

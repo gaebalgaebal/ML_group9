@@ -13,4 +13,3 @@ __pycache__/
 .pytest_cache/
 *.pyc
 # Session notes (not part of the project)
-Claude outputs/

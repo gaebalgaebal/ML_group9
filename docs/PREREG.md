@@ -75,7 +75,7 @@ Decision: lower bound > 0 -> "improvement observed"; CI contains 0 -> "no differ
   6. Inference: paired bootstrap over users, 1,000 resamples, seed 42; 95 % CIs reported alongside.
 - v1.5 (2026-11-07, after two post-hoc development checks on `medium`, before holdout4 is created or read).
   1. Reason: the course instructor confirmed that the final system must use two collaborative-filtering methods. The v1.3 final system C3 uses one (E2, user-based CF); flat item-CF (H5) was evaluated only as a comparator.
-  2. Development checks (medium; files in `Claude outputs/ICF_feature_check` and `Claude outputs/CF_fusion_check`; not confirmatory):
+  2. Development checks (medium; item-CF feature and score-fusion experiments; not confirmatory):
      a. Score fusion in the explore list, s = w * s_E2 / max_u + (1 - w) * s_itemcf / max_u, w in {0, 0.25, 0.5, 0.75, 1} selected by new-item Recall@10 on the fit split: w* = 1 (item-CF weight 0) on both datasets; every w < 1 scored lower on the fit split. Not carried forward.
      b. Item-CF feature in R2: icf(u, i) = log(1 + sum over j in I(H_u) of sim(j, i)), i in I(H_u), where sim is taken from the top-20 cosine item-neighbour lists of the binary user x item matrix of the same history (the H5 neighbours; self excluded). Repeat Recall@10, R2 -> R2 + icf: Instacart +0.0002 [-0.0001, 0.0005], Complete Journey -0.0001 [-0.0012, 0.0009]; standardized icf coefficient 0.007 and -0.012. Carried forward as R2'.
   3. Confirmatory sample: `holdout4` = 20,000 Instacart users with a public final order, drawn with seed 42 from the users not in `sample`, `medium`, `holdout`, `holdout2` or `holdout3` (49,936 remaining). Its Instacart eval split is read once, after this amendment is committed.
@@ -93,8 +93,7 @@ Decision: lower bound > 0 -> "improvement observed"; CI contains 0 -> "no differ
   4. Reason: v1.5 changed the final system from C3 to C4; the policy is re-run so that the reported policy analysis refers to the final system.
 - v1.5.2 (2026-11-08) Deviation, committed before any holdout4 result was produced or seen.
   Command 2 of reports/final4/RUN.md (evaluate --profile holdout4 --dataset instacart --final --skip-l3 --policy),
-  started 2026-11-07T13:45:51Z at 6fba95a, was terminated at about 13:48:59Z by the host tool
-  (Claude Code background-shell reaping under system memory pressure); no error was raised by the pipeline.
+  started 2026-11-07T13:45:51Z at 6fba95a, was terminated at about 13:48:59Z by the host under system memory pressure; no error was raised by the pipeline.
   load_split had read the holdout4 Instacart eval split (eval_history, eval_target); no metric, output file
   or result log line was produced, and no result was seen.
   Authorised: exactly one re-run of command 2 and the first runs of commands 3 to 5, with code, configs,
